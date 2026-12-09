@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Davide Ferrara — Musicologia e teoria musicale</title>
+<meta name="description" content="Davide Ferrara, dottorando al Conservatorio Domenico Cimarosa di Avellino. Ricerca su segmentazione musicale, UST e descrizione dei processi sonori.">
+<link rel="canonical" href="https://davide-ferrara.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f5f0; --ink:#1d1d1b; --muted:#6b6862; --line:#dcd8cf; --accent:#8a3b12;
+    --max:760px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141413; --ink:#ecebe6; --muted:#9d9a92; --line:#2e2d2a; --accent:#e0884f; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+  a:hover{border-bottom-color:currentColor}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
+  nav{display:flex;align-items:center;gap:22px;height:58px;font-size:15px}
+  nav .brand{font-family:Fraunces,serif;font-weight:600;font-size:18px;color:var(--ink);margin-right:auto}
+  nav a{color:var(--muted)} nav a:hover{color:var(--ink)}
+  .lang{background:none;border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:3px 9px;font:500 13px Inter,sans-serif;cursor:pointer}
+  .hero{padding:72px 0 40px}
+  h1{font-family:Fraunces,serif;font-weight:400;font-size:clamp(36px,6vw,54px);line-height:1.1;margin:0 0 14px}
+  .role{color:var(--muted);font-size:18px;margin:0 0 28px}
+  .links{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+  .links a{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:6px 12px;font-size:14px;color:var(--ink)}
+  .links a:hover{border-color:var(--accent);color:var(--accent)}
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font-family:Fraunces,serif;font-weight:600;font-size:24px;margin:0 0 18px}
+  .pub{margin:0 0 18px;padding-left:16px;border-left:2px solid var(--line)}
+  .pub .meta{color:var(--muted);font-size:15px}
+  .tag{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+  footer{padding:36px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  .en{display:none} html[lang=en] .it{display:none} html[lang=en] .en{display:revert}
+  @media (max-width:560px){ nav .opt{display:none} }
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><nav>
+  <span class="brand">Davide Ferrara</span>
+  <a class="opt" href="#ricerca"><span class="it">Ricerca</span><span class="en">Research</span></a>
+  <a class="opt" href="#pubblicazioni"><span class="it">Pubblicazioni</span><span class="en">Publications</span></a>
+  <a class="opt" href="#musica"><span class="it">Musica</span><span class="en">Music</span></a>
+  <a href="#contatti"><span class="it">Contatti</span><span class="en">Contact</span></a>
+  <button class="lang" id="lang" aria-label="Change language">EN</button>
+</nav></div></header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <h1>Davide Ferrara</h1>
+    <p class="role">
+      <span class="it">Dottorando in musicologia · Conservatorio “Domenico Cimarosa” di Avellino</span>
+      <span class="en">PhD candidate in musicology · “Domenico Cimarosa” Conservatory, Avellino</span>
+    </p>
+    <ul class="links">
+      <li><a href="https://orcid.org/0009-0007-7301-7283" target="_blank" rel="noopener">ORCID</a></li>
+      <!-- TODO: incolla il link del tuo profilo Google Scholar -->
+      <li><a href="#" target="_blank" rel="noopener">Google Scholar</a></li>
+      <li><a href="#contatti">Email</a></li>
+      <li><a href="#musica"><span class="it">Album</span><span class="en">Album</span></a></li>
+    </ul>
+  </div>
+
+  <section id="ricerca">
+    <h2><span class="it">Ricerca</span><span class="en">Research</span></h2>
+    <!-- TODO: rivedi il testo con le tue parole -->
+    <p class="it">Mi occupo di teoria e analisi musicale, con particolare attenzione alla segmentazione del discorso musicale e al rapporto tra l’analisi strumentale del suono e la sua descrizione linguistica: Unità Semiotiche Temporali (UST), spettromorfologia e approcci morfodinamici.</p>
+    <p class="en">My research addresses music theory and analysis, focusing on the segmentation of musical discourse and on the relationship between instrumental sound analysis and its linguistic description: Temporal Semiotic Units (TSU/UST), spectromorphology and morphodynamic approaches.</p>
+  </section>
+
+  <section id="pubblicazioni">
+    <h2><span class="it">Pubblicazioni e interventi</span><span class="en">Publications and talks</span></h2>
+
+    <div class="pub">
+      <div class="tag"><span class="it">Atti di convegno</span><span class="en">Conference paper</span></div>
+      <!-- TODO: titolo completo del paper -->
+      <div><strong>LIMES</strong> — <span class="it">[titolo completo]</span><span class="en">[full title]</span></div>
+      <div class="meta">D. Ferrara, G. Cresta · XXV Colloquio di Informatica Musicale (CIM), 2026</div>
+    </div>
+
+    <div class="pub">
+      <div class="tag"><span class="it">In preparazione</span><span class="en">In preparation</span></div>
+      <!-- TODO: titolo provvisorio, oppure elimina questo blocco -->
+      <div><span class="it">Articolo su Philippe Schlenker</span><span class="en">Article on Philippe Schlenker</span></div>
+    </div>
+
+    <div class="pub">
+      <div class="tag"><span class="it">Conferenza</span><span class="en">Talk</span></div>
+      <!-- TODO: titolo, città e data dell'incontro -->
+      <div>Archeoclub d’Italia — <span class="it">[titolo dell’intervento]</span><span class="en">[talk title]</span></div>
+    </div>
+
+    <p class="meta"><span class="it">Elenco completo su</span><span class="en">Full list on</span> <a href="https://orcid.org/0009-0007-7301-7283" target="_blank" rel="noopener">ORCID</a>.</p>
+  </section>
+
+  <section id="musica">
+    <h2><span class="it">Musica</span><span class="en">Music</span></h2>
+    <p class="it">Chitarrista, con diplomi accademici di primo e secondo livello e un master di II livello in chitarra.</p>
+    <p class="en">Guitarist, with conservatory bachelor’s and master’s degrees and a second-level postgraduate master in guitar.</p>
+    <!-- TODO: titolo dell'album e link (Spotify / Bandcamp / YouTube) -->
+    <ul class="links">
+      <li><a href="#" target="_blank" rel="noopener">Spotify</a></li>
+      <li><a href="#" target="_blank" rel="noopener">YouTube</a></li>
+    </ul>
+  </section>
+
+  <section id="contatti">
+    <h2><span class="it">Contatti</span><span class="en">Contact</span></h2>
+    <!-- TODO: sostituisci con il tuo indirizzo (es. una casella @davide-ferrara.com) -->
+    <p><a href="mailto:info@davide-ferrara.com">info@davide-ferrara.com</a></p>
+  </section>
+
+</main>
+
+<footer><div class="wrap">© <span id="y"></span> Davide Ferrara</div></footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const root = document.documentElement, btn = document.getElementById('lang');
+  function setLang(l){ root.lang = l; btn.textContent = l === 'it' ? 'EN' : 'IT';
+    try{ localStorage.setItem('lang', l) }catch(e){} }
+  let saved = null; try{ saved = localStorage.getItem('lang') }catch(e){}
+  setLang(saved || ((navigator.language || 'it').startsWith('it') ? 'it' : 'en'));
+  btn.onclick = () => setLang(root.lang === 'it' ? 'en' : 'it');
+</script>
+</body>
+</html>
