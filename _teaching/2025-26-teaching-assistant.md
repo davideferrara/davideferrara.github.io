@@ -1,10 +1,9 @@
 ---
-title: "Teaching assistant"
 collection: teaching
-type: "Course"
 permalink: /teaching/2025-26-teaching-assistant
-venue: "[University], [Department]"
-date: 2025-10-01
-location: "[City]"
+title: Teaching assistant
+type: Music Analysis
+venue: Conservatorio Domenico Cimarosa di Avellino
+date: 2026-11-01
+location: Avellino, Italy
 ---
-[Course or seminar content, materials for students.]
