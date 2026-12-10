@@ -1,0 +1,172 @@
+# Configurazione di Pages CMS (https://pagescms.org):
+# descrive quali parti del sito si modificano dall'interfaccia, senza toccare i file.
+
+settings:
+  content:
+    merge: true   # conserva i campi dei file non elencati qui sotto
+
+media:
+  - name: documenti
+    label: Documenti (CV, PDF)
+    input: files
+    output: /files
+    categories: [document]
+  - name: immagini
+    label: Immagini
+    input: images
+    output: /images
+    categories: [image]
+
+content:
+  - name: profilo
+    label: Profilo e contatti
+    type: file
+    path: _config.yml
+    operations: false
+    fields:
+      - name: author
+        label: Profilo
+        type: object
+        fields:
+          - { name: name, label: Nome, type: string }
+          - { name: bio, label: Descrizione sotto il nome (inglese), type: string }
+          - { name: bio_it, label: Descrizione sotto il nome (italiano), type: string }
+          - { name: employer, label: Istituzione, type: string }
+          - { name: location, label: Città, type: string }
+          - { name: email, label: Email, type: string }
+          - name: avatar
+            label: Foto
+            type: image
+            description: Carica una foto quadrata (circa 400 × 400 pixel).
+            options: { media: immagini, path: images }
+          - { name: orcid, label: ORCID (link), type: string }
+          - { name: zenodo, label: Zenodo (link), type: string }
+          - { name: hal, label: HAL (link), type: string }
+          - { name: googlescholar, label: Google Scholar (link), type: string }
+          - { name: github, label: GitHub (nome utente), type: string }
+
+  - name: pagine
+    label: Pagine
+    type: group
+    items:
+      - name: home_en
+        label: Home (inglese)
+        type: file
+        path: _pages/about.md
+        operations: false
+        fields:
+          - { name: title, label: Titolo, type: string }
+          - name: body
+            label: Testo
+            type: rich-text
+            options:
+              preserve:
+                - { start: '{{', end: '}}' }
+                - { start: '{%', end: '%}' }
+      - name: home_it
+        label: Home (italiano)
+        type: file
+        path: _pages/it/about.md
+        operations: false
+        fields:
+          - { name: title, label: Titolo, type: string }
+          - name: body
+            label: Testo
+            type: rich-text
+            options:
+              preserve:
+                - { start: '{{', end: '}}' }
+                - { start: '{%', end: '%}' }
+      - name: cv_en
+        label: CV (inglese)
+        type: file
+        path: _pages/cv.md
+        operations: false
+        fields:
+          - { name: title, label: Titolo, type: string }
+          - name: body
+            label: Testo
+            type: rich-text
+            options:
+              preserve:
+                - { start: '{{', end: '}}' }
+                - { start: '{%', end: '%}' }
+      - name: cv_it
+        label: CV (italiano)
+        type: file
+        path: _pages/it/cv.md
+        operations: false
+        fields:
+          - { name: title, label: Titolo, type: string }
+          - name: body
+            label: Testo
+            type: rich-text
+            options:
+              preserve:
+                - { start: '{{', end: '}}' }
+                - { start: '{%', end: '%}' }
+
+  - name: pubblicazioni
+    label: Pubblicazioni
+    type: collection
+    path: _publications
+    filename: '{year}-{month}-{day}-{primary}.md'
+    create: { label: Nuova pubblicazione }
+    view:
+      fields: [title, category, date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Titolo, type: string, required: true }
+      - name: category
+        label: Tipo
+        type: select
+        options:
+          values:
+            - { value: articles, label: Articolo in rivista }
+            - { value: conferences, label: Contributo a convegno }
+            - { value: preprints, label: Preprint }
+      - { name: date, label: Data, type: date, options: { format: yyyy-MM-dd } }
+      - { name: venue, label: Rivista o convegno, type: string }
+      - { name: excerpt, label: Riassunto breve (compare nell'elenco), type: text }
+      - { name: citation, label: Citazione completa, type: text }
+      - name: paperurl
+        label: Link al PDF
+        type: string
+        description: Un indirizzo web, oppure /files/nome.pdf per un PDF caricato in Documenti.
+      - { name: bibtexurl, label: Link al BibTeX, type: string }
+      - { name: slidesurl, label: Link alle slide, type: string }
+      - { name: body, label: Abstract completo e materiali, type: rich-text }
+
+  - name: interventi
+    label: Interventi
+    type: collection
+    path: _talks
+    filename: '{year}-{month}-{day}-{primary}.md'
+    create: { label: Nuovo intervento }
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Titolo, type: string, required: true }
+      - { name: type, label: Tipo (es. Conference talk, Seminar), type: string }
+      - { name: venue, label: Convegno o istituzione, type: string }
+      - { name: date, label: Data, type: date, options: { format: yyyy-MM-dd } }
+      - { name: location, label: Luogo, type: string }
+      - { name: body, label: Descrizione, type: rich-text }
+
+  - name: didattica
+    label: Didattica
+    type: collection
+    path: _teaching
+    filename: '{year}-{month}-{day}-{primary}.md'
+    create: { label: Nuova attività didattica }
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Titolo, type: string, required: true }
+      - { name: type, label: Tipo (es. Course, Seminar), type: string }
+      - { name: venue, label: Istituzione, type: string }
+      - { name: date, label: Data, type: date, options: { format: yyyy-MM-dd } }
+      - { name: location, label: Luogo, type: string }
+      - { name: body, label: Descrizione, type: rich-text }
