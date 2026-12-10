@@ -1,0 +1,13 @@
+---
+layout: archive
+title: "Didattica"
+permalink: /it/teaching/
+ref: teaching
+author_profile: true
+---
+
+{% include base_path %}
+
+{% for post in site.teaching reversed %}
+  {% include archive-single.html %}
+{% endfor %}
