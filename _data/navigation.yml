@@ -1,0 +1,20 @@
+# Top bar menu, one list per language.
+main:
+  - title: "Publications"
+    url: /publications/
+  - title: "Talks"
+    url: /talks/
+  - title: "Teaching"
+    url: /teaching/
+  - title: "CV"
+    url: /cv/
+
+main_it:
+  - title: "Pubblicazioni"
+    url: /it/publications/
+  - title: "Interventi"
+    url: /it/talks/
+  - title: "Didattica"
+    url: /it/teaching/
+  - title: "CV"
+    url: /it/cv/

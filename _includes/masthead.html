@@ -1,0 +1,42 @@
+{% include base_path %}
+{% if page.lang == "it" %}
+  {% assign nav = site.data.navigation.main_it %}{% assign home = "/it/" %}{% assign other_lang = "en" %}{% assign other_home = "/" %}
+{% else %}
+  {% assign nav = site.data.navigation.main %}{% assign home = "/" %}{% assign other_lang = "it" %}{% assign other_home = "/it/" %}
+{% endif %}
+{% assign other_url = other_home %}
+{% if page.ref %}
+  {% assign twin = site.pages | where: "ref", page.ref | where: "lang", other_lang | first %}
+  {% if twin %}{% assign other_url = twin.url %}{% endif %}
+{% endif %}
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        <ul class="visible-links">
+          <li class="masthead__menu-item masthead__menu-item--lg persist {% if page.url == home %}selected{% endif %}">
+            <a href="{{ base_path }}{{ home }}">{{ site.title }}</a>
+          </li>
+          {% for link in nav %}
+            {% if link.url contains 'http' %}
+              {% assign domain = '' %}
+            {% else %}
+              {% assign domain = base_path %}
+            {% endif %}
+            <li class="masthead__menu-item {% if page.url contains link.url and link.url != '/' %}selected{% endif %}">
+              <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
+            </li>
+          {% endfor %}
+          <li class="masthead__menu-item persist">
+            <a href="{{ base_path }}{{ other_url }}" hreflang="{{ other_lang }}" lang="{{ other_lang }}" title="{{ site.data.ui-text[page.locale].lang_switch_title }}">{{ site.data.ui-text[page.locale].lang_switch }}</a>
+          </li>
+          <li id="theme-toggle" class="masthead__menu-item persist tail">
+            <button type="button" aria-label="Toggle color theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></button>
+          </li>
+        </ul>
+        <button class="greedy-nav__toggle" type="button"><span class="navicon"></span></button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
